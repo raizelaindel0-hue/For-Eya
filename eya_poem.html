@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f1">
+  <title>A Little Unexpected, Eya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root { --rose:#d98d9a; --deep:#9d626b; --ink:#665c52; --paper:#fff9f1; }
+    body {
+      margin:0; min-height:100vh; color:var(--ink);
+      background: radial-gradient(circle at 15% 15%, #ffe5e7 0, transparent 28%),
+                  radial-gradient(circle at 90% 85%, #f8dfe0 0, transparent 30%), var(--paper);
+      font-family:"Cormorant Garamond", Georgia, serif;
+      overflow-x:hidden;
+    }
+    .frame { min-height:100vh; padding:22px; display:grid; place-items:center; position:relative; }
+    .frame:before { content:""; position:fixed; inset:10px; border:1px solid #e9aeb5; border-radius:5px; pointer-events:none; }
+    .frame:after { content:"♡  ✿  ♡  ✿  ♡"; position:fixed; top:17px; left:0; right:0; text-align:center; color:#e7a3ad; letter-spacing:12px; font-size:15px; pointer-events:none; }
+    .card { width:min(760px, 100%); padding:clamp(28px, 7vw, 68px); margin:38px 0; background:rgba(255,250,244,.82); border:1px solid #f0d5d2; box-shadow:0 18px 60px #b9797a18; position:relative; overflow:hidden; }
+    .intro { text-align:center; min-height:500px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .eyebrow { color:#b77c80; letter-spacing:4px; text-transform:uppercase; font-size:12px; }
+    h1 { color:var(--rose); font-family:"Great Vibes", cursive; font-weight:400; font-size:clamp(54px, 12vw, 88px); line-height:1.05; margin:22px 0 12px; }
+    .intro p { font-size:21px; max-width:420px; line-height:1.5; }
+    button { border:0; background:#d9919d; color:white; padding:13px 28px; border-radius:30px; font:500 17px "Cormorant Garamond",serif; cursor:pointer; box-shadow:0 7px 20px #d9919d44; transition:.2s; }
+    button:hover { transform:translateY(-2px); background:#c77f8d; }
+    .small-tulips { font-size:26px; letter-spacing:8px; margin:20px 0; }
+    .poem { display:none; animation:appear 1s ease both; }
+    .poem.show { display:block; }
+    .poem h2 { font-family:"Great Vibes",cursive; color:var(--rose); font-weight:400; font-size:clamp(48px, 10vw, 72px); margin:0 0 10px; }
+    .dedication { color:#b47c7d; font-style:italic; font-size:19px; margin:0 0 34px; }
+    .stanza { font-size:clamp(18px, 3.4vw, 22px); line-height:1.55; margin:0 0 26px; white-space:normal; }
+    .closing { text-align:center; color:var(--deep); font-style:italic; font-size:21px; margin-top:42px; }
+    .signature { text-align:right; color:var(--rose); font-family:"Great Vibes",cursive; font-size:38px; margin-top:12px; }
+    .corner { position:fixed; font-size:28px; opacity:.75; pointer-events:none; }
+    .tl { top:28px; left:28px; } .tr { top:28px; right:28px; } .bl { bottom:28px; left:28px; } .br { bottom:28px; right:28px; }
+    .petal { position:fixed; top:-30px; color:#e8a3ad; opacity:.65; animation:fall linear infinite; pointer-events:none; z-index:2; }
+    .potato-note { text-align:center; margin-top:34px; padding:15px; border-top:1px solid #f0d8d3; color:#9b7770; font-size:17px; }
+    @keyframes appear { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:translateY(0)} }
+    @keyframes fall { to { transform:translateY(110vh) rotate(300deg); opacity:0; } }
+    @media(max-width:520px) { .frame {padding:12px} .card {padding:30px 23px; margin:30px 0} .frame:before {inset:6px} .stanza {line-height:1.48} .corner {font-size:20px} }
+  </style>
+</head>
+<body>
+  <span class="corner tl">🌷</span><span class="corner tr">♡</span>
+  <span class="corner bl">♡</span><span class="corner br">🌷</span>
+  <main class="frame">
+    <section class="card">
+      <div class="intro" id="intro">
+        <div class="eyebrow">a little something for you</div>
+        <h1>For Eya</h1>
+        <div class="small-tulips">🌷 ♡ 🌷</div>
+        <p>Some things are better said slowly.<br>So, take your time with this one.</p>
+        <button type="button" onclick="openPoem()">Open your little surprise</button>
+      </div>
+
+      <article class="poem" id="poem">
+        <div class="eyebrow">written with you in mind</div>
+        <h2>A Little Unexpected, Eya</h2>
+        <p class="dedication">For the girl I never planned on falling for.</p>
+
+        <p class="stanza">I never really planned on meeting you,<br>
+        nor did I think I'd find someone like you.<br>
+        You came along on an ordinary day,<br>
+        and somehow made it feel a little less ordinary.</p>
+
+        <p class="stanza">I wasn't looking for love,<br>
+        wasn't waiting for someone to come around.<br>
+        But then there was you,<br>
+        and suddenly, I found myself smiling at my phone<br>
+        over the smallest things you say.</p>
+
+        <p class="stanza">I suppose life has its funny ways,<br>
+        bringing someone into your world without warning.<br>
+        And if I had known you'd become this special to me,<br>
+        I'd probably still pretend I wasn't catching feelings.<br>
+        You know, just to save a little dignity.</p>
+
+        <p class="stanza">And Eya, there's so much about you that I adore.<br>
+        The little things you probably don't even notice,<br>
+        the way you make an ordinary conversation enjoyable,<br>
+        the things you love, the things you talk about,<br>
+        and even the little habits that make you, well, you.</p>
+
+        <p class="stanza">I want you to know that I pay attention.<br>
+        I want to remember the things that make you happy,<br>
+        the things that make your eyes light up,<br>
+        and even the random little things<br>
+        you mention without thinking twice.</p>
+
+        <p class="stanza">I'll gladly listen to your stories,<br>
+        even if you've told them a hundred times.<br>
+        I'll still laugh at your jokes,<br>
+        even the ones that aren't particularly funny.<br>
+        And I'll keep reminding you that you're an oldie,<br>
+        because apparently, loving you also means<br>
+        occasionally disrespecting your seniority.</p>
+
+        <p class="stanza">But jokes aside,<br>
+        I hope you never question how much I adore you.</p>
+
+        <p class="stanza">If life ever gets overwhelming,<br>
+        I hope you remember that you don't have to face everything alone.<br>
+        I'll make room for your worries,<br>
+        celebrate your little victories,<br>
+        and be there even on days<br>
+        when you don't feel like your best self.</p>
+
+        <p class="stanza">I want to put you first,<br>
+        in the little decisions and the bigger ones,<br>
+        in the moments when you need someone,<br>
+        and in the ordinary days when you simply want company.</p>
+
+        <p class="stanza">Well, almost everything.<br>
+        I'm afraid Monster Energy has already secured<br>
+        a permanent position in my heart.<br>
+        I'm sure you understand, oldie.</p>
+
+        <p class="stanza">But seriously, Eya,<br>
+        I don't know what the future has waiting for us.<br>
+        I can't promise that every day will be perfect,<br>
+        or that I'll always know exactly what to say.<br>
+        But I can promise that what I feel isn't something<br>
+        I want to treat carelessly.</p>
+
+        <p class="stanza">You weren't someone I was searching for,<br>
+        yet somehow, you're someone I'm grateful I found.</p>
+
+        <p class="stanza">And if falling for you wasn't part of the plan,<br>
+        then I guess this is one unexpected thing<br>
+        I wouldn't mind happening all over again.</p>
+
+        <div class="closing">A little unexpected, but never unwelcome.</div>
+        <div class="signature">♡</div>
+        <div class="potato-note">And yes, I'd still share my Potato Corner fries with you. 🌷</div>
+      </article>
+    </section>
+  </main>
+  <script>
+    function openPoem() {
+      document.getElementById('intro').style.display = 'none';
+      document.getElementById('poem').classList.add('show');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+    for (let i=0; i<14; i++) {
+      const petal = document.createElement('span');
+      petal.className = 'petal';
+      petal.textContent = Math.random() > .5 ? '✿' : '♡';
+      petal.style.left = Math.random()*100 + 'vw';
+      petal.style.animationDuration = (9 + Math.random()*12) + 's';
+      petal.style.animationDelay = (-Math.random()*18) + 's';
+      petal.style.fontSize = (12 + Math.random()*13) + 'px';
+      document.body.appendChild(petal);
+    }
+  </script>
+</body>
+</html>
